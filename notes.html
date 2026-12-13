@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitchen Notes | Half-Baked Harmonies</title>
+<meta name="claude:search" content="A plain-language notebook page that teaches how to build diatonic seventh chords in major and minor keys: scales and scale degree names, stacking thirds, naming chord quality, Roman numerals, harmonic minor and the leading tone, and spelling rules, with staff notation examples and photos of hand-drawn chord matrices. A music theory study guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..900,0..100,0..1&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..500&family=Noto+Music&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.notebook {
+  margin-top: 40px;
+  background-color: #fffdf6;
+  background-image: linear-gradient(90deg, transparent 0 clamp(40px, 7vw, 86px), rgba(214, 80, 90, .45) clamp(40px, 7vw, 86px) calc(clamp(40px, 7vw, 86px) + 2px), transparent 0), repeating-linear-gradient(transparent 0 33px, rgba(90, 140, 200, .28) 33px 34px);
+  background-position: 0 14px;
+  border-radius: 4px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, .06), 0 24px 40px -24px rgba(60, 30, 10, .55);
+  padding: 44px clamp(18px, 4vw, 56px) 50px calc(clamp(40px, 7vw, 86px) + clamp(18px, 3vw, 40px));
+  position: relative;
+  line-height: 34px;
+  font-size: 18px;
+}
+.notebook::before { content: ''; position: absolute; left: 14px; top: 40px; bottom: 40px; width: 12px; background: radial-gradient(circle, var(--paper) 0 5px, transparent 6px) 0 0 / 12px 102px repeat-y; }
+.notebook p, .notebook li { line-height: 34px; margin: 0 0 34px; }
+.notebook ul, .notebook ol { margin: 0 0 34px; padding-left: 1.3em; }
+.notebook li { margin: 0; }
+.nb-h1 { font: 700 clamp(44px, 6vw, 62px)/68px var(--hand); color: var(--cocoa); margin: 0 0 0; }
+.nb-sub { font-family: var(--mono); font-size: 14px; color: var(--mute); }
+.notebook h2 { font: 700 clamp(30px, 3.6vw, 38px)/68px var(--hand); color: var(--berry); margin: 0; position: relative; display: inline-block; }
+.notebook h2 .num { color: var(--caramel); margin-right: 8px; }
+.notebook h2 svg { position: absolute; left: -4px; right: -4px; bottom: 6px; width: calc(100% + 8px); height: 12px; }
+.notebook .lead { font-size: 20px; }
+.notebook strong { font-weight: 650; }
+.toc { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 0 0 34px; overflow-x: auto; }
+.toc a { font-family: var(--mono); font-size: 14px; padding: 2px 10px; border: 1.5px solid var(--rule); border-radius: 999px; background: var(--white); text-decoration: none; color: var(--ink); line-height: 26px; }
+.toc a:hover { background: var(--card); }
+
+.fig { margin: 0 0 34px; background: var(--white); border: 1.5px solid var(--rule); border-radius: 6px; padding: 16px; line-height: 1.4; overflow-x: auto; }
+.fig figcaption { font-family: var(--hand); font-size: 21px; color: #3d3a5c; margin-top: 10px; }
+.shift { display: grid; grid-template-columns: 64px repeat(7, minmax(34px, 1fr)); gap: 5px; min-width: 380px; font-family: var(--mono); font-size: 17px; text-align: center; }
+.shift > span { padding: 6px 0; border-radius: 4px; background: var(--fudge); color: var(--caramel-lt); }
+.shift > .lbl { background: none; color: var(--mute); font-size: 13px; text-align: left; display: flex; align-items: center; }
+.shift > .ghost { background: var(--card); color: var(--mute); }
+.shift > .num { background: var(--caramel-lt); color: var(--cocoa); font-family: var(--display); font-weight: 700; }
+.shift > .num.lo { background: #f5d9e1; }
+.shift > .hot { background: #e7a650; color: #4a1f02; box-shadow: 0 0 0 2px #ffd27a; }
+.shift sup { font-size: .6em; }
+
+table.q { border-collapse: collapse; width: 100%; min-width: 460px; font-size: 16px; line-height: 1.4; }
+table.q th, table.q td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+table.q th { font-family: var(--mono); font-size: 13px; color: var(--mute); font-weight: 400; }
+table.q td:first-child { font-family: var(--mono); white-space: nowrap; }
+table.q .M { color: #a35c0d; font-weight: 600; }
+table.q .m { color: var(--berry); font-weight: 600; }
+
+.callout { background: #fff4c9; border-left: 5px solid var(--caramel); padding: 0 18px; margin: 0 0 34px; border-radius: 0 6px 6px 0; }
+.callout.berry { background: #fbe4ea; border-color: var(--berry); }
+.callout p { margin: 0; padding: 0; }
+.margin-note { float: right; width: 210px; margin: 0 -8px 10px 24px; transform: rotate(3deg); font-family: var(--hand); font-size: 22px; line-height: 1.1; color: #3d3a5c; }
+@media (max-width: 700px) { .margin-note { float: none; width: auto; transform: rotate(-1deg); margin: 0 0 34px; display: block; } }
+.nb-photo { float: right; width: min(300px, 44%); margin: 4px -12px 30px 28px; }
+.nb-photo .ph { aspect-ratio: auto; }
+.nb-photo img { display: block; width: 100%; height: auto; }
+@media (max-width: 700px) { .nb-photo { float: none; width: min(320px, 100%); margin: 10px auto 40px; } }
+.spell { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 0 0 34px; }
+.spell div { background: var(--white); border: 1.5px solid var(--rule); border-radius: 6px; padding: 12px 16px; line-height: 1.45; }
+.spell b { display: block; font-family: var(--display); font-size: 20px; }
+.spell .arrow { font-family: var(--mono); font-size: 22px; display: block; margin: 6px 0; }
+.spell .x { text-decoration: line-through; color: var(--berry); }
+.seq { font: 700 24px/34px var(--display); word-spacing: .5em; }
+.seq sup, .notebook li sup, .notebook p sup { font-size: .6em; }
+.nb-staff { margin: 0 0 34px; line-height: normal; }
+.notebook .callout { margin-top: 0; }
+</style>
+</head>
+<body data-page="notes">
+<header class="masthead">
+<div class="wrap">
+<a class="logo" href="index.html" aria-label="Half-Baked Harmonies home">
+<svg viewBox="0 0 64 64" aria-hidden="true">
+<defs><radialGradient id="lg" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fffffb"/><stop offset=".6" stop-color="#f6e8cc"/><stop offset="1" stop-color="#d7bd8e"/></radialGradient></defs>
+<ellipse cx="32" cy="56" rx="24" ry="5" fill="#3a2418" opacity=".18"/>
+<path d="M8 46 C6 32 20 28 25 19 C28 12 31 7 33 3 C36 9 37 15 41 21 C46 29 59 33 56 46 C54 58 10 58 8 46Z" fill="url(#lg)" stroke="#3a2418" stroke-width="2"/>
+<path d="M14 44 C24 38 42 38 50 44 M20 33 C28 28 38 28 44 33 M27 22 C31 19 36 19 38 22" stroke="#cdb183" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M36 30 V44" stroke="#9b2148" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M36 30 Q42 31 44 37" stroke="#9b2148" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+<ellipse cx="31.5" cy="45" rx="5" ry="3.6" transform="rotate(-20 31.5 45)" fill="#9b2148"/>
+<path d="M54 8 l1.6 4.4 l4.4 1.6 l-4.4 1.6 l-1.6 4.4 l-1.6 -4.4 l-4.4 -1.6 l4.4 -1.6Z" fill="#ffd55a" stroke="#3a2418" stroke-width="1"/>
+</svg>
+<span><b>Half-Baked<br>Harmonies</b><i>recipes that resolve</i></span>
+</a>
+<nav class="nav" aria-label="Main">
+<ul>
+<li><a href="index.html" data-p="home">Home</a></li>
+<li><a href="meringue.html" data-p="meringue">The Meringue</a></li>
+<li><a href="notes.html" data-p="notes">Kitchen Notes</a></li>
+<li><a href="practice.html" data-p="practice">Test Kitchen</a></li>
+<li><a href="about.html" data-p="about">About Us</a></li>
+</ul>
+</nav>
+</div>
+<div class="wrap"><hr class="rule"></div>
+</header>
+<main class="wrap">
+<div class="notebook">
+<h1 class="nb-h1">Kitchen Notes</h1>
+<p class="lead">How to build the diatonic seventh chords of any major or minor key, step by step.</p>
+<nav class="toc" aria-label="On this page"><a href="#scales">1. The scale</a><a href="#stack">2. Stacking thirds</a><a href="#quality">3. Chord quality</a><a href="#major">4. Major keys</a><a href="#minor">5. Minor keys</a><a href="#spell">6. Spelling</a><a href="#check">7. Checklist</a></nav>
+
+<h2 id="scales"><span class="num">1</span>Start with the scale<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 C40 3 90 10 140 6 S186 5 198 7" stroke="#d98a2b" stroke-width="3" fill="none" stroke-linecap="round"/></svg></h2>
+<p>Find the key from the key signature, then write its scale. Use each letter A through G exactly once.</p>
+<figure class="fig">
+<table class="q">
+<thead><tr><th>scale</th><th>pattern</th><th>example</th></tr></thead>
+<tbody>
+<tr><td>major</td><td style="font-family:var(--mono)">W W H W W W H</td><td>C D E F G A B</td></tr>
+<tr><td>natural minor</td><td style="font-family:var(--mono)">W H W W H W W</td><td>C D E♭ F G A♭ B♭</td></tr>
+</tbody>
+</table>
+<figcaption>W = whole step (2 half steps), H = half step</figcaption>
+</figure>
+<p>Each note of the scale has a number and a name:</p>
+<figure class="fig">
+<table class="q">
+<thead><tr><th>scale degree</th><th>name</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>tonic</td></tr>
+<tr><td>2</td><td>supertonic</td></tr>
+<tr><td>3</td><td>mediant</td></tr>
+<tr><td>4</td><td>subdominant</td></tr>
+<tr><td>5</td><td>dominant</td></tr>
+<tr><td>6</td><td>submediant</td></tr>
+<tr><td>7</td><td><strong>leading tone</strong> if it’s a half step below the tonic (major, harmonic minor)<br><strong>subtonic</strong> if it’s a whole step below the tonic (natural minor)</td></tr>
+</tbody>
+</table>
+</figure>
+
+<h2 id="stack"><span class="num">2</span>Stack thirds<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C40 3 80 10 120 6 S180 4 198 7" stroke="#d98a2b" stroke-width="3" fill="none" stroke-linecap="round"/></svg></h2>
+<p>A <strong>triad</strong> is three notes stacked in thirds: a root, a third and a fifth. A <strong>seventh chord</strong> adds one more third on top: the seventh. On a scale, “up a third” means skip one note. So the chord built on scale degree 1 uses degrees 1, 3, 5 and 7.</p>
+<p>Do this for every scale degree and you get the matrix. Each row is the same scale, starting two scale degrees later than the row below it.</p>
+<figure class="fig">
+<div class="shift">
+<span class="lbl">seventh</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>A</span>
+<span class="lbl">fifth</span><span>G</span><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span>
+<span class="lbl">third</span><span>E</span><span>F</span><span>G</span><span>A</span><span>B</span><span>C</span><span>D</span>
+<span class="lbl">root</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>A</span><span>B</span>
+<span class="lbl"></span><span class="num">I<sup>M7</sup></span><span class="num lo">ii<sup>7</sup></span><span class="num lo">iii<sup>7</sup></span><span class="num">IV<sup>M7</sup></span><span class="num">V<sup>7</sup></span><span class="num lo">vi<sup>7</sup></span><span class="num lo">vii<sup>ø7</sup></span>
+</div>
+<figcaption>C major. read each column bottom to top</figcaption>
+</figure>
+<p>Here are the same seven chords on the staff (click one to hear it):</p>
+<div class="staff-box nb-staff" data-staff="C major"></div>
+
+<h2 id="quality"><span class="num">3</span>Name the quality<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 C50 10 90 3 140 7 S186 9 198 5" stroke="#d98a2b" stroke-width="3" fill="none" stroke-linecap="round"/></svg></h2>
+<p>There are two sizes of third. A <strong>major third</strong> (M3) is 4 half steps, like C to E. A <strong>minor third</strong> (m3) is 3 half steps, like D to F. Read the three thirds from the bottom up:</p>
+<figure class="fig">
+<table class="q">
+<thead><tr><th>thirds, bottom up</th><th>chord quality</th><th>also written</th><th>numeral</th></tr></thead>
+<tbody>
+<tr><td><span class="M">M3</span> <span class="m">m3</span> <span class="M">M3</span></td><td>major seventh</td><td>MM7</td><td>uppercase + M7 (I<sup>M7</sup>)</td></tr>
+<tr><td><span class="M">M3</span> <span class="m">m3</span> <span class="m">m3</span></td><td>dominant seventh</td><td>Mm7</td><td>uppercase + 7 (V<sup>7</sup>)</td></tr>
+<tr><td><span class="m">m3</span> <span class="M">M3</span> <span class="m">m3</span></td><td>minor seventh</td><td>mm7</td><td>lowercase + 7 (ii<sup>7</sup>)</td></tr>
+<tr><td><span class="m">m3</span> <span class="m">m3</span> <span class="M">M3</span></td><td>half-diminished seventh</td><td>ø7</td><td>lowercase + ø7 (vii<sup>ø7</sup>)</td></tr>
+<tr><td><span class="m">m3</span> <span class="m">m3</span> <span class="m">m3</span></td><td>fully diminished seventh</td><td>°7</td><td>lowercase + °7 (vii<sup>°7</sup>)</td></tr>
+</tbody>
+</table>
+</figure>
+<p>The case of the numeral tells you the bottom triad. Uppercase means a major triad (M3 then m3). Lowercase means minor (m3 then M3) or diminished (m3 then m3, marked ° or ø). The symbol after the numeral tells you the seventh.</p>
+
+<h2 id="major"><span class="num">4</span>Major keys: always the same seven<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C44 9 96 3 150 8 S190 6 198 6" stroke="#d98a2b" stroke-width="3" fill="none" stroke-linecap="round"/></svg></h2>
+<figure class="pol tr nb-photo" data-more="Our finished E♭ major matrix. Column 1, read bottom to top, is E♭ G B♭ D: a major seventh chord, IM7.">
+<div class="ph"><img src="img/major-step6-done.jpg" alt="Our finished E flat major matrix, written in orange marker on pink paper" width="840" height="526" loading="lazy"></div>
+<figcaption>E♭ major, by hand</figcaption>
+</figure>
+<p>Every major scale uses the same step pattern, so every major key gives the same chords in the same order:</p>
+<p class="seq">I<sup>M7</sup> ii<sup>7</sup> iii<sup>7</sup> IV<sup>M7</sup> V<sup>7</sup> vi<sup>7</sup> vii<sup>ø7</sup></p>
+<p>As triads, that’s I ii iii IV V vi vii°. If you get anything else in a major key, check the spelling of your scale.</p>
+<div class="staff-box nb-staff" data-staff="E♭ major"></div>
+
+<h2 id="minor"><span class="num">5</span>Minor keys: raise scale degree 7<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 C50 3 100 10 150 5 S188 8 198 6" stroke="#5b3d9e" stroke-width="3" fill="none" stroke-linecap="round"/></svg></h2>
+<p>Natural minor gives i<sup>7</sup> ii<sup>ø7</sup> III<sup>M7</sup> iv<sup>7</sup> v<sup>7</sup> VI<sup>M7</sup> VII<sup>7</sup>. Here scale degree 7 is the subtonic, a whole step below the tonic, so the v<sup>7</sup> chord doesn’t pull strongly back to i.</p>
+<p>To fix that, raise scale degree 7 by a half step. It becomes the leading tone, a half step below the tonic. This is <strong>harmonic minor</strong>. Only scale degree 7 changes. Scale degree 5 is never raised.</p>
+<figure class="pol nb-photo" data-more="Our real C minor matrix. The red naturals show where B♭ was raised to B♮: the third of V7 in column 5 and the root of vii°7 in column 7.">
+<div class="ph"><img src="img/minor-step6-torched.jpg" alt="Our finished C minor matrix in purple marker, with red natural signs where B flat was raised to B natural in columns 5 and 7" width="840" height="631" loading="lazy"></div>
+<figcaption>red naturals = raised scale degree 7</figcaption>
+</figure>
+<p>The raised note changes two chords:</p>
+<ul>
+<li><strong>Column 5:</strong> v<sup>7</sup> becomes V<sup>7</sup>, a dominant seventh. The raised note is the chord’s <strong>third</strong>.</li>
+<li><strong>Column 7:</strong> VII<sup>7</sup> becomes vii<sup>°7</sup>, a fully diminished seventh. The raised note is the chord’s <strong>root</strong>.</li>
+</ul>
+<p>So the minor-key chords you’ll use are:</p>
+<p class="seq">i<sup>7</sup> ii<sup>ø7</sup> III<sup>M7</sup> iv<sup>7</sup> V<sup>7</sup> VI<sup>M7</sup> vii<sup>°7</sup></p>
+<p>As triads, that’s i ii° III iv V VI vii°. Scale degree 7 also appears in i<sup>7</sup> and III<sup>M7</sup>, but it normally stays unraised there.</p>
+<div class="staff-box nb-staff" data-staff="C minor"></div>
+<div class="callout berry"><p><strong>Common mistake:</strong> “minor keys raise 5 and 7.” The chords that change are the ones <em>built on</em> scale degrees 5 and 7. The note that changes is only scale degree 7.</p></div>
+
+<h2 id="spell"><span class="num">6</span>Keep the letter, change the accidental<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C44 10 98 3 148 7 S188 6 198 7" stroke="#d98a2b" stroke-width="3" fill="none" stroke-linecap="round"/></svg></h2>
+<p>When you raise scale degree 7, the letter stays the same. Only the accidental changes.</p>
+<div class="spell">
+<div><b>C minor</b>scale degree 7 is B♭<span class="arrow">B♭ → B♮</span>A raised flat becomes a natural. V<sup>7</sup> is G B♮ D F.</div>
+<div><b>F♯ minor</b>scale degree 7 is E<span class="arrow">E → E♯</span>Not F, because F is already used. V<sup>7</sup> is C♯ E♯ G♯ B.</div>
+<div><b>G♯ minor</b>scale degree 7 is F♯<span class="arrow">F♯ → F𝄪</span>A double sharp. V<sup>7</sup> is D♯ F𝄪 A♯ C♯.</div>
+<div><b>D minor</b>scale degree 7 is C<span class="arrow">C → C♯</span>V<sup>7</sup> is A C♯ E G. vii<sup>°7</sup> is C♯ E G B♭.</div>
+</div>
+
+<h2 id="check"><span class="num">7</span>Checklist<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C50 4 96 9 146 5 S190 8 198 6" stroke="#d98a2b" stroke-width="3" fill="none" stroke-linecap="round"/></svg></h2>
+<ol>
+<li>The scale uses seven different letters.</li>
+<li>Each column, read bottom to top, skips one letter each time.</li>
+<li>Each third is 4 half steps (M3) or 3 half steps (m3).</li>
+<li>The pattern of thirds matches the quality table in section 3.</li>
+<li>The numeral’s case matches the bottom triad.</li>
+<li>In minor, only scale degree 7 is raised, and only in V<sup>7</sup> and vii<sup>°7</sup>.</li>
+</ol>
+<p>Want to practice? Try the <a href="practice.html">Test Kitchen</a>.</p>
+</div>
+</main>
+<footer class="foot">
+<svg class="stk sm" data-s="star" style="--r:-14deg;top:-30px;right:12%"></svg>
+<svg class="stk sm" data-s="cherry" style="--r:12deg;top:-26px;right:calc(12% + 52px)"></svg>
+<div class="wrap">
+<div>
+<svg class="mug" viewBox="0 0 84 96" aria-hidden="true">
+<path class="steam" d="M30 30 C24 22 36 16 30 6" stroke="#b9a58a" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path class="steam" d="M46 30 C40 22 52 16 46 6" stroke="#b9a58a" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M66 50 C80 50 80 72 64 72" stroke="#3a2418" stroke-width="5" fill="none"/>
+<path d="M12 38 H70 V78 Q70 92 56 92 H26 Q12 92 12 78Z" fill="#9b2148"/>
+<path d="M12 38 H70 V44 H12Z" fill="#7d1838"/>
+<text x="41" y="72" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="900" font-size="15" fill="#f6d39a">V⁷→i</text>
+</svg>
+<h3>Half-Baked Harmonies</h3>
+<p class="small">Small-batch recipes, mostly in thirds.</p>
+<p class="ink-note" style="font-size:19px;margin:0">psst: try clicking the mug</p>
+</div>
+<div>
+<h3>Around the kitchen</h3>
+<ul>
+<li><a href="meringue.html">Easy Matrix Meringue</a></li>
+<li><a href="notes.html">Kitchen Notes</a></li>
+<li><a href="practice.html">Test Kitchen</a></li>
+<li><a href="drafts.html">Recipe index (half-written)</a></li>
+<li><a href="about.html">About us</a></li>
+</ul>
+</div>
+<div>
+<h3>House rules</h3>
+<ul>
+<li>Every letter, exactly once</li>
+<li>Stack by thirds</li>
+<li>Raise scale degree 7, never 5</li>
+<li>Star columns 5 and 7</li>
+<li>Egg whites, room temperature</li>
+</ul>
+</div>
+<p class="legal"><span>Half-Baked Harmonies | est. 2026 | no fifths were raised in the making of this site</span></p>
+</div>
+</footer>
+<div class="lb" id="lb" aria-hidden="true">
+<div class="lb-card" role="dialog" aria-modal="true" aria-label="Photo">
+<div class="lb-ph"></div>
+<p class="lb-cap"></p>
+<p class="lb-more"></p>
+<button class="lb-x" type="button" aria-label="Close">×</button>
+</div>
+</div>
+<script src="theory.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

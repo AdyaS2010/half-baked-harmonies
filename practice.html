@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Kitchen | Half-Baked Harmonies</title>
+<meta name="claude:search" content="An optional practice page framed as taste testing in a test kitchen. Three stations generate random seventh chords from major and minor keys: name the chord quality, spell a Roman numeral chord, and fill in a missing note, each with a one-line reason and the stacked thirds revealed. No score.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..900,0..100,0..1&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..500&family=Noto+Music&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.tk-head { padding: 40px 0 10px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 30px; align-items: end; position: relative; }
+.tk-head p { max-width: 52ch; font-size: 19px; }
+.mix { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.mix legend { font-family: var(--mono); font-size: 13px; color: var(--mute); margin-bottom: 6px; }
+.mix label { position: relative; cursor: pointer; }
+.mix input { position: absolute; opacity: 0; }
+.mix span { display: inline-block; min-height: 40px; padding: 8px 16px; border: 2px solid var(--cocoa); border-radius: 999px; font-family: var(--mono); font-size: 14px; background: var(--white); }
+.mix input:checked + span { background: var(--cocoa); color: var(--caramel-lt); }
+.mix input:focus-visible + span { outline: 3px solid var(--caramel); outline-offset: 2px; }
+.stations { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; margin-top: 34px; align-items: start; }
+.station { padding: 24px 22px 20px; position: relative; }
+.station:nth-child(1) { transform: rotate(-.6deg); }
+.station:nth-child(2) { transform: rotate(.5deg); margin-top: 24px; }
+.station:nth-child(3) { transform: rotate(-.3deg); }
+.station h2 { font-size: 28px; margin-bottom: 4px; }
+.station .how { font-size: 15.5px; color: var(--mute); margin-bottom: 4px; }
+.station .taste { margin: 22px 0 14px; }
+.station .taste-opts button { padding: 8px 12px; font-size: 14px; }
+.hole { display: inline-block; min-width: 1.6em; text-align: center; background: var(--caramel-lt); border-radius: 4px; border: 2px dashed var(--caramel); }
+.spell-form { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.spell-form input { flex: 1 1 160px; min-height: 44px; font: 16px var(--mono); padding: 8px 12px; border: 2px solid var(--cocoa); border-radius: 6px; background: var(--white); }
+.s2q { font-size: 18px; margin: 18px 0 0; }
+.s2q b sup { font-size: .65em; }
+.again { margin-top: 6px; }
+.num-badge { position: absolute; top: -18px; right: 18px; width: 46px; height: 46px; border-radius: 50%; background: var(--cocoa); color: var(--caramel-lt); display: grid; place-items: center; font: 800 22px var(--display); box-shadow: 0 3px 0 var(--edge); }
+@media (max-width: 1000px) { .stations { grid-template-columns: 1fr; max-width: 640px; } .station:nth-child(2) { margin-top: 0; } .tk-head { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-page="practice">
+<header class="masthead">
+<div class="wrap">
+<a class="logo" href="index.html" aria-label="Half-Baked Harmonies home">
+<svg viewBox="0 0 64 64" aria-hidden="true">
+<defs><radialGradient id="lg" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fffffb"/><stop offset=".6" stop-color="#f6e8cc"/><stop offset="1" stop-color="#d7bd8e"/></radialGradient></defs>
+<ellipse cx="32" cy="56" rx="24" ry="5" fill="#3a2418" opacity=".18"/>
+<path d="M8 46 C6 32 20 28 25 19 C28 12 31 7 33 3 C36 9 37 15 41 21 C46 29 59 33 56 46 C54 58 10 58 8 46Z" fill="url(#lg)" stroke="#3a2418" stroke-width="2"/>
+<path d="M14 44 C24 38 42 38 50 44 M20 33 C28 28 38 28 44 33 M27 22 C31 19 36 19 38 22" stroke="#cdb183" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M36 30 V44" stroke="#9b2148" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M36 30 Q42 31 44 37" stroke="#9b2148" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+<ellipse cx="31.5" cy="45" rx="5" ry="3.6" transform="rotate(-20 31.5 45)" fill="#9b2148"/>
+<path d="M54 8 l1.6 4.4 l4.4 1.6 l-4.4 1.6 l-1.6 4.4 l-1.6 -4.4 l-4.4 -1.6 l4.4 -1.6Z" fill="#ffd55a" stroke="#3a2418" stroke-width="1"/>
+</svg>
+<span><b>Half-Baked<br>Harmonies</b><i>recipes that resolve</i></span>
+</a>
+<nav class="nav" aria-label="Main">
+<ul>
+<li><a href="index.html" data-p="home">Home</a></li>
+<li><a href="meringue.html" data-p="meringue">The Meringue</a></li>
+<li><a href="notes.html" data-p="notes">Kitchen Notes</a></li>
+<li><a href="practice.html" data-p="practice">Test Kitchen</a></li>
+<li><a href="about.html" data-p="about">About Us</a></li>
+</ul>
+</nav>
+</div>
+<div class="wrap"><hr class="rule"></div>
+</header>
+<main class="wrap">
+<header class="tk-head">
+<div>
+<h1>The Test Kitchen</h1>
+<p>Where we taste the batter before it goes in. Three stations, each one takes under a minute, and there’s no score because nobody grades a taste test. Get it wrong as many times as you want! The reason is the useful part.</p>
+</div>
+<fieldset class="mix" id="mix">
+<legend>which mixes to pull from</legend>
+<label><input type="radio" name="mix" value="both" checked><span>both shelves</span></label>
+<label><input type="radio" name="mix" value="major"><span>orange (major)</span></label>
+<label><input type="radio" name="mix" value="minor"><span>purple (minor)</span></label>
+</fieldset>
+<svg class="stk" data-s="vii" style="--r:10deg;right:2%;top:10px"></svg>
+</header>
+
+<div class="stations">
+<section class="card station" aria-labelledby="h1s">
+<span class="num-badge">1</span>
+<h2 id="h1s">Name the flavor</h2>
+<p class="how">Four notes from somebody’s pan. Measure the three thirds, then name it.</p>
+<div id="s1"></div>
+<button class="btn ghost again" id="n1" type="button">Another square</button>
+</section>
+
+<section class="card station" aria-labelledby="h2s">
+<span class="num-badge">2</span>
+<h2 id="h2s">Spell it from scratch</h2>
+<p class="how">Type the four notes, bottom to top, with spaces. Use # and b for sharps and flats, x for a double sharp.</p>
+<p class="s2q" id="s2q"></p>
+<form class="spell-form" id="s2form">
+<label class="small" for="s2in" style="width:100%">your notes</label>
+<input id="s2in" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. G B D F">
+<button class="btn" type="submit">Taste</button>
+</form>
+<p class="taste-fb" id="s2fb" aria-live="polite"></p>
+<div class="taste-reveal" id="s2rev" hidden></div>
+<p style="margin-top:14px"><button class="btn ghost" id="n2" type="button">New chord</button> <button class="btn ghost" id="s2show" type="button">Show me</button></p>
+</section>
+
+<section class="card station" aria-labelledby="h3s">
+<span class="num-badge">3</span>
+<h2 id="h3s">Something fell out</h2>
+<p class="how">One note is missing from the column. Which one goes back in?</p>
+<div id="s3"></div>
+<button class="btn ghost again" id="n3" type="button">Another column</button>
+</section>
+</div>
+<p class="ink-note" style="margin-top:40px;max-width:520px;transform:rotate(-1.5deg)">stuck? the <a href="notes.html">kitchen notes</a> have the whole table. or just bake a pan on the <a href="meringue.html#pan">meringue page</a> and click around</p>
+</main>
+<footer class="foot">
+<svg class="stk sm" data-s="star" style="--r:-14deg;top:-30px;right:12%"></svg>
+<svg class="stk sm" data-s="cherry" style="--r:12deg;top:-26px;right:calc(12% + 52px)"></svg>
+<div class="wrap">
+<div>
+<svg class="mug" viewBox="0 0 84 96" aria-hidden="true">
+<path class="steam" d="M30 30 C24 22 36 16 30 6" stroke="#b9a58a" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path class="steam" d="M46 30 C40 22 52 16 46 6" stroke="#b9a58a" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M66 50 C80 50 80 72 64 72" stroke="#3a2418" stroke-width="5" fill="none"/>
+<path d="M12 38 H70 V78 Q70 92 56 92 H26 Q12 92 12 78Z" fill="#9b2148"/>
+<path d="M12 38 H70 V44 H12Z" fill="#7d1838"/>
+<text x="41" y="72" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="900" font-size="15" fill="#f6d39a">V⁷→i</text>
+</svg>
+<h3>Half-Baked Harmonies</h3>
+<p class="small">Small-batch recipes, mostly in thirds.</p>
+<p class="ink-note" style="font-size:19px;margin:0">psst: try clicking the mug</p>
+</div>
+<div>
+<h3>Around the kitchen</h3>
+<ul>
+<li><a href="meringue.html">Easy Matrix Meringue</a></li>
+<li><a href="notes.html">Kitchen Notes</a></li>
+<li><a href="practice.html">Test Kitchen</a></li>
+<li><a href="drafts.html">Recipe index (half-written)</a></li>
+<li><a href="about.html">About us</a></li>
+</ul>
+</div>
+<div>
+<h3>House rules</h3>
+<ul>
+<li>Every letter, exactly once</li>
+<li>Stack by thirds</li>
+<li>Raise scale degree 7, never 5</li>
+<li>Star columns 5 and 7</li>
+<li>Egg whites, room temperature</li>
+</ul>
+</div>
+<p class="legal"><span>Half-Baked Harmonies | est. 2026 | no fifths were raised in the making of this site</span></p>
+</div>
+</footer>
+<div class="lb" id="lb" aria-hidden="true">
+<div class="lb-card" role="dialog" aria-modal="true" aria-label="Photo">
+<div class="lb-ph"></div>
+<p class="lb-cap"></p>
+<p class="lb-more"></p>
+<button class="lb-x" type="button" aria-label="Close">×</button>
+</div>
+</div>
+<script src="theory.js"></script>
+<script src="site.js"></script>
+<script src="practice.js"></script>
+</body>
+</html>

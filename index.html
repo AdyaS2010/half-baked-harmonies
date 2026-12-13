@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Half-Baked Harmonies</title>
+<meta name="claude:search" content="Front page of Half-Baked Harmonies, a handmade, slightly magical baking blog run by three people where the recipes are secretly music theory. A featured meringue recipe that harmonizes a scale into a matrix of seventh chords, smaller recipe posts on polaroids, stickers, and a scrolling marquee. Looks like a scrappy food blog or zine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..900,0..100,0..1&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..500&family=Noto+Music&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.hero { padding: 40px 0 30px; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 70px); align-items: center; position: relative; }
+.hero .pol { max-width: 520px; justify-self: center; width: 100%; }
+.kicker { font-family: var(--mono); font-size: 14px; color: var(--mute); display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-bottom: 14px; }
+.kicker .tag { background: var(--caramel); color: var(--cocoa); padding: 3px 10px; border-radius: 999px; font-weight: 500; }
+.hero h1 { font-size: clamp(42px, 6.4vw, 76px); }
+.hero h1 em { font-style: italic; font-weight: 400; color: var(--magic); }
+.lede { font-size: 20px; max-width: 34em; }
+.meta-row { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin-top: 20px; }
+.stars { color: var(--caramel); letter-spacing: 2px; font-size: 20px; }
+.hero .arrow { position: absolute; width: 150px; height: 90px; right: 4%; bottom: -46px; }
+.hero .arrow-note { position: absolute; right: calc(4% + 140px); bottom: -64px; transform: rotate(-4deg); }
+@media (max-width: 860px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .hero .arrow, .hero .arrow-note { display: none; }
+}
+
+.front { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: clamp(30px, 4vw, 56px); padding-top: 50px; }
+.sec-h { display: flex; align-items: baseline; gap: 14px; position: relative; margin-bottom: 26px; }
+.sec-h h2 { margin: 0; }
+.squig { width: 160px; height: 16px; position: absolute; left: 0; bottom: -14px; }
+.posts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 34px; }
+.posts { position: relative; }
+.post { position: relative; }
+.post .pol { margin: 0 8px 20px; }
+.post .date { font-family: var(--mono); font-size: 13px; color: var(--mute); }
+.post h3 { margin: 4px 0 6px; }
+.post h3 a { color: var(--cocoa); text-decoration: none; }
+.post h3 a:hover { text-decoration: underline; text-decoration-color: var(--caramel); }
+.post p { font-size: 16.5px; margin: 0 0 8px; }
+.post .more { font-family: var(--mono); font-size: 14px; }
+.ring { position: absolute; width: 120px; height: 120px; right: -26px; top: 150px; opacity: .5; pointer-events: none; }
+@media (max-width: 600px) { .posts { grid-template-columns: 1fr; } }
+
+.side { display: flex; flex-direction: column; gap: 30px; }
+.side .card { padding: 22px; position: relative; }
+.side h3 { font-size: 21px; }
+.hello { display: grid; grid-template-columns: 74px 1fr; gap: 14px; align-items: start; }
+.faces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; width: 74px; }
+.faces span { aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; font: 700 12px var(--mono); color: var(--white); }
+.crumb label { display: block; font-size: 16px; margin-bottom: 8px; }
+.crumb input { width: 100%; min-height: 44px; font: 16px var(--mono); padding: 8px 12px; border: 2px solid var(--cocoa); border-radius: 6px; background: var(--white); margin-bottom: 10px; }
+.oven { list-style: none; padding: 0; margin: 0; font-size: 16px; }
+.oven li { padding: 8px 0; border-bottom: 1px dashed var(--rule); display: flex; justify-content: space-between; gap: 10px; }
+.oven li span:last-child { font-family: var(--mono); font-size: 13px; color: var(--mute); white-space: nowrap; }
+.pile { position: relative; height: 170px; }
+@media (max-width: 900px) { .front { grid-template-columns: 1fr; } }
+.marquee { margin-top: 70px; }
+</style>
+</head>
+<body data-page="home">
+<header class="masthead">
+<div class="wrap">
+<a class="logo" href="index.html" aria-label="Half-Baked Harmonies home">
+<svg viewBox="0 0 64 64" aria-hidden="true">
+<defs><radialGradient id="lg" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fffffb"/><stop offset=".6" stop-color="#f6e8cc"/><stop offset="1" stop-color="#d7bd8e"/></radialGradient></defs>
+<ellipse cx="32" cy="56" rx="24" ry="5" fill="#3a2418" opacity=".18"/>
+<path d="M8 46 C6 32 20 28 25 19 C28 12 31 7 33 3 C36 9 37 15 41 21 C46 29 59 33 56 46 C54 58 10 58 8 46Z" fill="url(#lg)" stroke="#3a2418" stroke-width="2"/>
+<path d="M14 44 C24 38 42 38 50 44 M20 33 C28 28 38 28 44 33 M27 22 C31 19 36 19 38 22" stroke="#cdb183" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M36 30 V44" stroke="#9b2148" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M36 30 Q42 31 44 37" stroke="#9b2148" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+<ellipse cx="31.5" cy="45" rx="5" ry="3.6" transform="rotate(-20 31.5 45)" fill="#9b2148"/>
+<path d="M54 8 l1.6 4.4 l4.4 1.6 l-4.4 1.6 l-1.6 4.4 l-1.6 -4.4 l-4.4 -1.6 l4.4 -1.6Z" fill="#ffd55a" stroke="#3a2418" stroke-width="1"/>
+</svg>
+<span><b>Half-Baked<br>Harmonies</b><i>recipes that resolve</i></span>
+</a>
+<nav class="nav" aria-label="Main">
+<ul>
+<li><a href="index.html" data-p="home">Home</a></li>
+<li><a href="meringue.html" data-p="meringue">The Meringue</a></li>
+<li><a href="notes.html" data-p="notes">Kitchen Notes</a></li>
+<li><a href="practice.html" data-p="practice">Test Kitchen</a></li>
+<li><a href="about.html" data-p="about">About Us</a></li>
+</ul>
+</nav>
+</div>
+<div class="wrap"><hr class="rule"></div>
+</header>
+<main>
+<section class="hero">
+<div class="wrap">
+<figure class="pol two" style="--r:-3.5deg" data-more="Twenty-eight meringues on a 5 by 7 matrix. The bottom row of notes is the scale. Every row above is the same scale, starting on the third degree of the row below. The two golden ones got torched, and the stars mark why.">
+<div class="ph">
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<defs>
+<radialGradient id="mk" cx=".42" cy=".32" r=".75"><stop offset="0" stop-color="#fffffb"/><stop offset=".5" stop-color="#f8eedb"/><stop offset="1" stop-color="#dcc59b"/></radialGradient>
+<radialGradient id="mt" cx=".42" cy=".3" r=".75"><stop offset="0" stop-color="#f9d98a"/><stop offset=".55" stop-color="#e39a3f"/><stop offset="1" stop-color="#8a3f10"/></radialGradient>
+<g id="kiss"><ellipse cx="0" cy="3" rx="9" ry="7" fill="#b89a6a" opacity=".35"/><path d="M-9 2 C-9 -6 -3 -8 0 -13 C3 -8 9 -6 9 2 C9 6 -9 6 -9 2Z" fill="url(#mk)"/><path d="M-6 0 C-2 -3 2 -3 6 0 M-4 -5 C-1 -7 1 -7 4 -5" stroke="#cdb489" stroke-width=".8" fill="none"/></g>
+<g id="kissT"><ellipse cx="0" cy="3" rx="9" ry="7" fill="#b89a6a" opacity=".35"/><path d="M-9 2 C-9 -6 -3 -8 0 -13 C3 -8 9 -6 9 2 C9 6 -9 6 -9 2Z" fill="url(#mt)"/></g>
+<path id="sp" d="M0 -6 L1.5 -1.5 L6 0 L1.5 1.5 L0 6 L-1.5 1.5 L-6 0 L-1.5 -1.5Z"/>
+</defs>
+<rect width="200" height="200" fill="#c9b6e4"/>
+<g fill="#fff" opacity=".9"><use href="#sp" x="22" y="22"/><use href="#sp" x="178" y="28" transform="scale(1)"/><use href="#sp" x="184" y="172"/><use href="#sp" x="16" y="180"/></g>
+<rect x="18" y="38" width="168" height="134" rx="8" fill="#1f110a" opacity=".2"/>
+<rect x="14" y="32" width="168" height="134" rx="8" fill="#b3afa6"/>
+<rect x="21" y="39" width="154" height="120" rx="4" fill="#f1e4c8"/>
+<g>
+<use href="#kiss" x="35" y="58"/><use href="#kiss" x="56" y="58"/><use href="#kiss" x="77" y="58"/><use href="#kiss" x="98" y="58"/><use href="#kiss" x="119" y="58"/><use href="#kiss" x="140" y="58"/><use href="#kiss" x="161" y="58"/>
+<use href="#kiss" x="35" y="82"/><use href="#kiss" x="56" y="82"/><use href="#kiss" x="77" y="82"/><use href="#kiss" x="98" y="82"/><use href="#kiss" x="119" y="82"/><use href="#kiss" x="140" y="82"/><use href="#kiss" x="161" y="82"/>
+<use href="#kiss" x="35" y="106"/><use href="#kiss" x="56" y="106"/><use href="#kiss" x="77" y="106"/><use href="#kiss" x="98" y="106"/><use href="#kissT" x="119" y="106"/><use href="#kiss" x="140" y="106"/><use href="#kiss" x="161" y="106"/>
+<use href="#kiss" x="35" y="130"/><use href="#kiss" x="56" y="130"/><use href="#kiss" x="77" y="130"/><use href="#kiss" x="98" y="130"/><use href="#kiss" x="119" y="130"/><use href="#kiss" x="140" y="130"/><use href="#kissT" x="161" y="130"/>
+</g>
+<g fill="#fffaf0"><rect x="27" y="143" width="16" height="9" rx="1"/><rect x="48" y="143" width="16" height="9" rx="1"/><rect x="69" y="143" width="16" height="9" rx="1"/><rect x="90" y="143" width="16" height="9" rx="1"/><rect x="111" y="143" width="16" height="9" rx="1"/><rect x="132" y="143" width="16" height="9" rx="1"/><rect x="153" y="143" width="16" height="9" rx="1"/></g>
+<g fill="#ffd55a" stroke="#fff" stroke-width="1"><use href="#sp" x="119" y="178"/><use href="#sp" x="161" y="178"/></g>
+<g fill="#ffe38a" opacity=".95"><use href="#sp" x="128" y="96" transform="translate(128 96) scale(.6) translate(-128 -96)"/><use href="#sp" x="170" y="120" transform="translate(170 120) scale(.6) translate(-170 -120)"/></g>
+</svg>
+</div>
+<figcaption>batch #11. the first one that came out right ✨</figcaption>
+</figure>
+<div>
+<p class="kicker"><span class="tag">New recipe</span><span>Dec 9, 2026</span><span>by Adya, Zoya &amp; Mila</span></p>
+<h1>Easy Matrix <em>Meringue</em></h1>
+<p class="lede">Great-grandma Gertrude’s recipe: little piped meringues in a 5 by 7 matrix. Sweet and bright in major, bittersweet in minor. The minor batch has one secret ingredient most people miss!</p>
+<div class="meta-row">
+<a class="btn" href="meringue.html">Get the recipe</a>
+<span class="stars" aria-label="Rated 5 out of 5">★★★★★</span>
+<span class="small">43 reviews, 3 from our brothers (still arguing major vs. minor)</span>
+</div>
+</div>
+<svg class="stk big" data-s="certified" style="--r:14deg;left:min(40%, 470px);top:12px"></svg>
+<svg class="doodle arrow" viewBox="0 0 150 90" aria-hidden="true"><path d="M140 70 C110 84 60 82 34 52" stroke="#3d3a5c" stroke-width="2.6"/><path d="M28 64 L33 50 L47 55" stroke="#3d3a5c" stroke-width="2.4"/></svg>
+<p class="ink-note arrow-note">the one everyone asks about</p>
+<svg class="sparkle" viewBox="-10 -10 20 20" style="width:30px;height:30px;left:46%;top:56%" aria-hidden="true"><path d="M0 -9 L2.2 -2.2 L9 0 L2.2 2.2 L0 9 L-2.2 2.2 L-9 0 L-2.2 -2.2Z"/></svg><svg class="sparkle" viewBox="-10 -10 20 20" style="width:18px;height:18px;left:44.5%;top:72%" aria-hidden="true"><path d="M0 -9 L2.2 -2.2 L9 0 L2.2 2.2 L0 9 L-2.2 2.2 L-9 0 L-2.2 -2.2Z"/></svg><svg class="sparkle" viewBox="-10 -10 20 20" style="width:22px;height:22px;right:3%;top:2%" aria-hidden="true"><path d="M0 -9 L2.2 -2.2 L9 0 L2.2 2.2 L0 9 L-2.2 2.2 L-9 0 L-2.2 -2.2Z"/></svg><svg class="sparkle" viewBox="-10 -10 20 20" style="width:14px;height:14px;right:7%;top:14%" aria-hidden="true"><path d="M0 -9 L2.2 -2.2 L9 0 L2.2 2.2 L0 9 L-2.2 2.2 L-9 0 L-2.2 -2.2Z"/></svg>
+</div>
+</section>
+
+<div class="wrap front">
+<section aria-labelledby="fresh">
+<div class="sec-h">
+<h2 id="fresh">Fresh out of the oven</h2>
+<svg class="doodle squig" viewBox="0 0 160 16" aria-hidden="true"><path d="M3 9 C15 2 22 14 34 8 S56 3 66 10 S88 14 98 7 S122 3 132 10 S150 12 157 6" stroke="#d98a2b" stroke-width="3"/></svg>
+</div>
+<div class="posts">
+<article class="post">
+<figure class="pol tr" data-more="We did a whole tray at 425 because the oven dial was upside down. The smoke detector has opinions about us now.">
+<div class="ph">
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<rect width="200" height="200" fill="#cdd5d8"/>
+<rect x="18" y="26" width="164" height="150" rx="6" fill="#9aa3a6"/>
+<g>
+<circle cx="56" cy="64" r="22" fill="#2b1910"/><circle cx="104" cy="62" r="21" fill="#3a2418"/><circle cx="150" cy="66" r="22" fill="#2b1910"/>
+<circle cx="58" cy="116" r="22" fill="#3a2418"/><circle cx="104" cy="114" r="21" fill="#1f110a"/><circle cx="150" cy="118" r="22" fill="#3a2418"/>
+<circle cx="80" cy="158" r="13" fill="#d9a46a"/><circle cx="80" cy="158" r="13" fill="none" stroke="#2b1910" stroke-width="3"/>
+</g>
+<g fill="#fff" opacity=".15"><circle cx="50" cy="58" r="6"/><circle cx="98" cy="56" r="6"/><circle cx="144" cy="60" r="6"/></g>
+</svg>
+</div>
+<figcaption>the survivor (bottom). we ate him anyway</figcaption>
+</figure>
+<p class="date">Nov 30, 2026 | 6 min read | Mila</p>
+<h3><a href="drafts.html">I Burned 36 Snickerdoodles So You Don’t Have To</a></h3>
+<p>A field report on what happens when you trust an oven dial that has been installed upside down since 2009. Includes one survivor.</p>
+<a class="more" href="drafts.html">Keep reading</a>
+</article>
+
+<article class="post">
+<figure class="pol" data-more="Star cookies, before and after. The left one held its points. The right one became a pentagon, then a circle, then a puddle with ambitions.">
+<div class="ph">
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<rect width="200" height="200" fill="#9b2148"/>
+<g fill="#fffdf8" opacity=".5"><circle cx="20" cy="22" r="2"/><circle cx="170" cy="30" r="1.6"/><circle cx="182" cy="150" r="2"/><circle cx="30" cy="170" r="1.4"/><circle cx="100" cy="16" r="1.2"/></g>
+<path d="M62 46 L72 74 L102 74 L78 92 L87 121 L62 103 L37 121 L46 92 L22 74 L52 74Z" fill="#b8733d" stroke="#fffdf8" stroke-width="3" stroke-dasharray="1 5" stroke-linecap="round"/>
+<path d="M142 92 C160 90 176 108 174 128 C172 150 152 160 134 156 C112 152 106 132 112 116 C116 102 128 94 142 92Z" fill="#b8733d"/>
+<path d="M126 120 C132 116 150 116 156 124" stroke="#fffdf8" stroke-width="3" fill="none" stroke-dasharray="1 5" stroke-linecap="round"/>
+</svg>
+</div>
+<figcaption>left: plan. right: reality</figcaption>
+</figure>
+<p class="date">Nov 21, 2026 | 4 min read | Zoya</p>
+<h3><a href="drafts.html">Gingerbread That Holds Its Shape (Mostly)</a></h3>
+<p>Chill the dough. No, longer than that. We tested four chill times so the shapes you cut are the shapes you get. Mostly.</p>
+<a class="more" href="drafts.html">Keep reading</a>
+</article>
+
+<article class="post">
+<figure class="pol" data-more="Gerald is a 9 by 13 with a dent in the northeast corner from the Great Countertop Incident. Brownies from that corner are a little thicker. We consider this a feature.">
+<div class="ph">
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<rect width="200" height="200" fill="#e6d3b0"/>
+<ellipse cx="102" cy="150" rx="80" ry="12" fill="#1f110a" opacity=".2"/>
+<path d="M22 72 L178 72 L166 146 Q164 152 156 152 L44 152 Q36 152 34 146Z" fill="#a9a59c"/>
+<path d="M16 66 H184 V76 H16Z" fill="#cfccc4"/>
+<path d="M140 72 Q150 92 166 88" stroke="#7c786f" stroke-width="3" fill="none"/>
+<path d="M48 90 H120" stroke="#e8e6e0" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+<text x="100" y="124" text-anchor="middle" font-family="Caveat, cursive" font-size="26" fill="#3a2418">Gerald</text>
+</svg>
+</div>
+<figcaption>gerald, 1998 to present</figcaption>
+</figure>
+<p class="date">Nov 9, 2026 | 8 min read | Adya</p>
+<h3><a href="drafts.html">Why We Finally Replaced the Pan (We Did Not Replace the Pan)</a></h3>
+<p>We bought a new nonstick pan. We used it once. This is a post about loyalty, a dent, and why the corner pieces are better.</p>
+<a class="more" href="drafts.html">Keep reading</a>
+</article>
+
+<article class="post">
+<figure class="pol tr" data-more="Lemon bars cut into a strict grid, then served in whatever order people grabbed them. The grid is the recipe. The eating is jazz.">
+<div class="ph">
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<rect width="200" height="200" fill="#a3c93a"/>
+<g stroke="#e8c33a" stroke-width="0">
+<rect x="24" y="30" width="46" height="40" rx="4" fill="#f4d64e"/><rect x="77" y="30" width="46" height="40" rx="4" fill="#f4d64e"/><rect x="130" y="30" width="46" height="40" rx="4" fill="#f4d64e"/>
+<rect x="24" y="78" width="46" height="40" rx="4" fill="#f4d64e"/><rect x="130" y="78" width="46" height="40" rx="4" fill="#f4d64e"/>
+<rect x="24" y="126" width="46" height="40" rx="4" fill="#f4d64e"/><rect x="77" y="126" width="46" height="40" rx="4" fill="#f4d64e"/>
+</g>
+<g fill="#d9b25a"><rect x="24" y="64" width="46" height="6"/><rect x="77" y="64" width="46" height="6"/><rect x="130" y="64" width="46" height="6"/><rect x="24" y="112" width="46" height="6"/><rect x="130" y="112" width="46" height="6"/><rect x="24" y="160" width="46" height="6"/><rect x="77" y="160" width="46" height="6"/></g>
+<g fill="#fff" opacity=".8"><circle cx="40" cy="42" r="2"/><circle cx="96" cy="44" r="2"/><circle cx="150" cy="40" r="2"/><circle cx="52" cy="90" r="2"/><circle cx="160" cy="96" r="2"/><circle cx="44" cy="140" r="2"/><circle cx="100" cy="138" r="2"/></g>
+</svg>
+</div>
+<figcaption>two are missing. nobody will say who</figcaption>
+</figure>
+<p class="date">Oct 27, 2026 | 5 min read | everybody</p>
+<h3><a href="drafts.html">Lemon Bars, Resolved</a></h3>
+<p>Tart, bright, and just tense enough that you want another one. The trick is pulling them out of the oven the minute the middle stops wobbling.</p>
+<a class="more" href="drafts.html">Keep reading</a>
+</article>
+<svg class="doodle ring" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 12 C88 11 109 33 108 60 C107 88 86 108 59 107 C31 106 12 86 13 59 C14 36 30 17 52 13" stroke="#82522f" stroke-width="5" opacity=".6"/><path d="M62 18 C84 20 102 38 101 62" stroke="#82522f" stroke-width="2" opacity=".5"/></svg>
+</div>
+</section>
+
+<aside class="side" aria-label="Sidebar">
+<div class="card">
+<div class="hello">
+<div class="faces" aria-hidden="true"><span style="background:#d98a2b">A</span><span style="background:#9b2148">Z</span><span style="background:#6b4a8f">M</span></div>
+<div>
+<h3>Hi, we’re Adya, Zoya and Mila.</h3>
+<p class="small" style="margin:0">We bake, we argue about chords, we post what survives! <a href="about.html">Meet us</a></p>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h3>The Crumb Report</h3>
+<p class="small">We don’t have a newsletter yet. We do have a jar of suggestions.</p>
+<form class="crumb">
+<label for="fav">What chord should we bake next?</label>
+<input id="fav" name="fav" type="text" placeholder="a nice ii⁷, maybe" autocomplete="off">
+<button class="btn" type="submit">Drop it in the jar</button>
+</form>
+</div>
+
+<div class="card">
+<h3>Currently in the oven</h3>
+<ul class="oven">
+<li><span>Matrix meringue, minor</span><span>done</span></li>
+<li><span>Brownies, stacked in thirds</span><span>cooling</span></li>
+<li><span>A cake that modulates</span><span>rising</span></li>
+<li><span>Neapolitan sixth ice cream</span><span>freezer</span></li>
+<li><span>Fixing the oven dial</span><span>never</span></li>
+</ul>
+</div>
+
+<div class="pile" aria-hidden="true">
+<svg class="stk" data-s="meringue" style="--r:-12deg;left:4%;top:20px"></svg>
+<svg class="stk" data-s="noraise" style="--r:9deg;left:26%;top:56px"></svg>
+<svg class="stk sm" data-s="vii" style="--r:-6deg;left:58%;top:6px"></svg>
+</div>
+</aside>
+</div>
+
+<div class="marquee" aria-hidden="true">
+<div class="marquee-track">
+<span>WHISK<em>✶</em>STACK<em>✶</em>TORCH<em>✶</em>RESOLVE<em>✶</em>C D E F G A B<em>✶</em>WHISK<em>✶</em>STACK<em>✶</em>TORCH<em>✶</em>RESOLVE<em>✶</em>C D E F G A B<em>✶</em></span>
+<span>WHISK<em>✶</em>STACK<em>✶</em>TORCH<em>✶</em>RESOLVE<em>✶</em>C D E F G A B<em>✶</em>WHISK<em>✶</em>STACK<em>✶</em>TORCH<em>✶</em>RESOLVE<em>✶</em>C D E F G A B<em>✶</em></span>
+</div>
+</div>
+</main>
+<footer class="foot">
+<svg class="stk sm" data-s="star" style="--r:-14deg;top:-30px;right:12%"></svg>
+<svg class="stk sm" data-s="cherry" style="--r:12deg;top:-26px;right:calc(12% + 52px)"></svg>
+<div class="wrap">
+<div>
+<svg class="mug" viewBox="0 0 84 96" aria-hidden="true">
+<path class="steam" d="M30 30 C24 22 36 16 30 6" stroke="#b9a58a" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path class="steam" d="M46 30 C40 22 52 16 46 6" stroke="#b9a58a" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M66 50 C80 50 80 72 64 72" stroke="#3a2418" stroke-width="5" fill="none"/>
+<path d="M12 38 H70 V78 Q70 92 56 92 H26 Q12 92 12 78Z" fill="#9b2148"/>
+<path d="M12 38 H70 V44 H12Z" fill="#7d1838"/>
+<text x="41" y="72" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="900" font-size="15" fill="#f6d39a">V⁷→i</text>
+</svg>
+<h3>Half-Baked Harmonies</h3>
+<p class="small">Small-batch recipes, mostly in thirds.</p>
+<p class="ink-note" style="font-size:19px;margin:0">psst: try clicking the mug</p>
+</div>
+<div>
+<h3>Around the kitchen</h3>
+<ul>
+<li><a href="meringue.html">Easy Matrix Meringue</a></li>
+<li><a href="notes.html">Kitchen Notes</a></li>
+<li><a href="practice.html">Test Kitchen</a></li>
+<li><a href="drafts.html">Recipe index (half-written)</a></li>
+<li><a href="about.html">About us</a></li>
+</ul>
+</div>
+<div>
+<h3>House rules</h3>
+<ul>
+<li>Every letter, exactly once</li>
+<li>Stack by thirds</li>
+<li>Raise scale degree 7, never 5</li>
+<li>Star columns 5 and 7</li>
+<li>Egg whites, room temperature</li>
+</ul>
+</div>
+<p class="legal"><span>Half-Baked Harmonies | est. 2026 | no fifths were raised in the making of this site</span></p>
+</div>
+</footer>
+<div class="lb" id="lb" aria-hidden="true">
+<div class="lb-card" role="dialog" aria-modal="true" aria-label="Photo">
+<div class="lb-ph"></div>
+<p class="lb-cap"></p>
+<p class="lb-more"></p>
+<button class="lb-x" type="button" aria-label="Close">×</button>
+</div>
+</div>
+<script src="theory.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

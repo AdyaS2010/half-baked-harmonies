@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Still in the Oven | Half-Baked Harmonies</title>
+<meta name="claude:search" content="A placeholder page on a handmade baking blog for posts that are not written yet, showing a half-finished draft with a timer and a link back to the one finished recipe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..900,0..100,0..1&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..500&family=Noto+Music&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.draft { padding: 60px 0 20px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.draft .pol { max-width: 360px; justify-self: center; }
+.scrawl { font-family: var(--hand); font-size: 26px; line-height: 1.2; color: #3d3a5c; }
+.scrawl s { color: var(--mute); }
+@media (max-width: 800px) { .draft { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-page="drafts">
+<header class="masthead">
+<div class="wrap">
+<a class="logo" href="index.html" aria-label="Half-Baked Harmonies home">
+<svg viewBox="0 0 64 64" aria-hidden="true">
+<defs><radialGradient id="lg" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fffffb"/><stop offset=".6" stop-color="#f6e8cc"/><stop offset="1" stop-color="#d7bd8e"/></radialGradient></defs>
+<ellipse cx="32" cy="56" rx="24" ry="5" fill="#3a2418" opacity=".18"/>
+<path d="M8 46 C6 32 20 28 25 19 C28 12 31 7 33 3 C36 9 37 15 41 21 C46 29 59 33 56 46 C54 58 10 58 8 46Z" fill="url(#lg)" stroke="#3a2418" stroke-width="2"/>
+<path d="M14 44 C24 38 42 38 50 44 M20 33 C28 28 38 28 44 33 M27 22 C31 19 36 19 38 22" stroke="#cdb183" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M36 30 V44" stroke="#9b2148" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M36 30 Q42 31 44 37" stroke="#9b2148" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+<ellipse cx="31.5" cy="45" rx="5" ry="3.6" transform="rotate(-20 31.5 45)" fill="#9b2148"/>
+<path d="M54 8 l1.6 4.4 l4.4 1.6 l-4.4 1.6 l-1.6 4.4 l-1.6 -4.4 l-4.4 -1.6 l4.4 -1.6Z" fill="#ffd55a" stroke="#3a2418" stroke-width="1"/>
+</svg>
+<span><b>Half-Baked<br>Harmonies</b><i>recipes that resolve</i></span>
+</a>
+<nav class="nav" aria-label="Main">
+<ul>
+<li><a href="index.html" data-p="home">Home</a></li>
+<li><a href="meringue.html" data-p="meringue">The Meringue</a></li>
+<li><a href="notes.html" data-p="notes">Kitchen Notes</a></li>
+<li><a href="practice.html" data-p="practice">Test Kitchen</a></li>
+<li><a href="about.html" data-p="about">About Us</a></li>
+</ul>
+</nav>
+</div>
+<div class="wrap"><hr class="rule"></div>
+</header>
+<main class="wrap">
+<section class="draft">
+<div>
+<h1>This one’s still in the oven.</h1>
+<p>We haven’t written this post yet. We have a title, a photo, and a very strong feeling about it. That’s about as far as most food blogs get, honestly.</p>
+<p class="scrawl">draft: <s>it was a dark and stormy</s> <s>my great-grandma Gertrude once</s> ok so the oven dial is upside down</p>
+<p><a class="btn" href="meringue.html">Read the one that’s done</a></p>
+</div>
+<figure class="pol tr" style="--r:4deg" data-more="Timer set for “when it’s ready.” We’ll check on it. Probably.">
+<div class="ph"><svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#e6d3b0"/><rect x="34" y="30" width="132" height="140" rx="14" fill="#3a3f44"/><rect x="48" y="62" width="104" height="78" rx="8" fill="#1d1f21"/><rect x="54" y="68" width="92" height="66" rx="5" fill="#d98a2b" opacity=".35"/><rect x="66" y="104" width="68" height="18" rx="3" fill="#4a2a1a"/><circle cx="60" cy="46" r="7" fill="#9aa3a6"/><circle cx="84" cy="46" r="7" fill="#9aa3a6"/><circle cx="140" cy="46" r="7" fill="#b3123c"/></svg></div>
+<figcaption>it’s baking. we think</figcaption>
+</figure>
+</section>
+</main>
+<footer class="foot">
+<svg class="stk sm" data-s="star" style="--r:-14deg;top:-30px;right:12%"></svg>
+<svg class="stk sm" data-s="cherry" style="--r:12deg;top:-26px;right:calc(12% + 52px)"></svg>
+<div class="wrap">
+<div>
+<svg class="mug" viewBox="0 0 84 96" aria-hidden="true">
+<path class="steam" d="M30 30 C24 22 36 16 30 6" stroke="#b9a58a" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path class="steam" d="M46 30 C40 22 52 16 46 6" stroke="#b9a58a" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M66 50 C80 50 80 72 64 72" stroke="#3a2418" stroke-width="5" fill="none"/>
+<path d="M12 38 H70 V78 Q70 92 56 92 H26 Q12 92 12 78Z" fill="#9b2148"/>
+<path d="M12 38 H70 V44 H12Z" fill="#7d1838"/>
+<text x="41" y="72" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="900" font-size="15" fill="#f6d39a">V⁷→i</text>
+</svg>
+<h3>Half-Baked Harmonies</h3>
+<p class="small">Small-batch recipes, mostly in thirds.</p>
+<p class="ink-note" style="font-size:19px;margin:0">psst: try clicking the mug</p>
+</div>
+<div>
+<h3>Around the kitchen</h3>
+<ul>
+<li><a href="meringue.html">Easy Matrix Meringue</a></li>
+<li><a href="notes.html">Kitchen Notes</a></li>
+<li><a href="practice.html">Test Kitchen</a></li>
+<li><a href="drafts.html">Recipe index (half-written)</a></li>
+<li><a href="about.html">About us</a></li>
+</ul>
+</div>
+<div>
+<h3>House rules</h3>
+<ul>
+<li>Every letter, exactly once</li>
+<li>Stack by thirds</li>
+<li>Raise scale degree 7, never 5</li>
+<li>Star columns 5 and 7</li>
+<li>Egg whites, room temperature</li>
+</ul>
+</div>
+<p class="legal"><span>Half-Baked Harmonies | est. 2026 | no fifths were raised in the making of this site</span></p>
+</div>
+</footer>
+<div class="lb" id="lb" aria-hidden="true">
+<div class="lb-card" role="dialog" aria-modal="true" aria-label="Photo">
+<div class="lb-ph"></div>
+<p class="lb-cap"></p>
+<p class="lb-more"></p>
+<button class="lb-x" type="button" aria-label="Close">×</button>
+</div>
+</div>
+<script src="theory.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
